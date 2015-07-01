@@ -20,27 +20,6 @@ http://mysurveydw.eu-gb.mybluemix.net/login
 注意：
 我发现bluemix无法解析spring配置文件中的 profile属性：
 <beans profile="staging">
-所以在部署之前，需要check一下applicationContext.xml文件，把<beans profile="staging">注释掉， 只保留staging的配置内容：
-	**<!-- beans profile="staging"-->**
-		<bean id="configProperties"
-			class="org.springframework.beans.factory.config.PropertiesFactoryBean">
-			<property name="ignoreResourceNotFound" value="true" />
-			<property name="locations">
-				<list>
-					<value>classpath*:/application.properties</value>
-					<value>classpath*:/application.staging.properties</value>
-				</list>
-			</property>
-		</bean>
+所以在部署之前，需要check一下applicationContext.xml文件，把<beans profile="staging">注释掉， 只保留staging的配置内容。
+此部分修改已经提交到github了。
 
-		<context:property-placeholder
-			ignore-resource-not-found="true" properties-ref="configProperties" />
-
-		<bean id="dataSource"
-			class="org.springframework.jdbc.datasource.SimpleDriverDataSource">
-			<property name="driverClass" value="${jdbc.driver}" />
-			<property name="url" value="${jdbc.url}" />
-			<property name="username" value="${jdbc.username}" />
-			<property name="password" value="${jdbc.password}" />
-		</bean>
-**	<!-- /beans-->**
